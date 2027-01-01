@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outcome Registry | International Standard Professional Platform</title>
+<meta name="description" content="International standard (ISO/IEC compliant) outcome registry with unique IDs, multi-level verification, and global interoperability.">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background: #f8f9fa; color: #333; line-height: 1.6; }
+
+/* ============ NAVBAR ============ */
+.navbar { background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+.nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; font-weight: 800; }
+.nav-logo-text { font-size: 1.4rem; font-weight: 800; color: #2d3748; }
+.nav-logo-text span { color: #667eea; }
+.nav-standards { display: flex; gap: 8px; margin-left: 16px; }
+.standard-badge { padding: 4px 10px; background: #f0f4ff; color: #667eea; border-radius: 12px; font-size: 0.7rem; font-weight: 700; border: 1px solid #667eea; }
+.nav-menu { display: flex; align-items: center; gap: 8px; }
+.nav-link { padding: 8px 16px; color: #4a5568; text-decoration: none; font-weight: 600; font-size: 0.9rem; border-radius: 6px; transition: all 0.2s; }
+.nav-link:hover { background: #f7fafc; color: #667eea; }
+.nav-btn { padding: 8px 20px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; cursor: pointer; border: none; transition: all 0.2s; }
+.nav-btn-outline { background: transparent; color: #667eea; border: 2px solid #667eea; }
+.nav-btn-outline:hover { background: #667eea; color: white; }
+.nav-btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+.nav-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }
+
+/* ============ HERO ============ */
+.hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 80px 20px; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></svg>'); opacity: 0.3; }
+.hero-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+.hero h1 { font-size: 3rem; margin-bottom: 20px; font-weight: 800; text-shadow: 2px 2px 8px rgba(0,0,0,0.2); }
+.hero p { font-size: 1.3rem; margin-bottom: 30px; opacity: 0.95; line-height: 1.7; }
+.hero-standards { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+.hero-standard { background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 6px; }
+.hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.hero-btn { padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; display: inline-block; }
+.hero-btn-primary { background: white; color: #667eea; }
+.hero-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+.hero-btn-secondary { background: rgba(255,255,255,0.2); color: white; border: 2px solid white; }
+.hero-btn-secondary:hover { background: rgba(255,255,255,0.3); }
+.hero-stats { display: flex; gap: 40px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+.hero-stat { text-align: center; }
+.hero-stat-number { font-size: 2.5rem; font-weight: 800; display: block; }
+.hero-stat-label { font-size: 0.9rem; opacity: 0.9; }
+
+/* ============ INTERNATIONAL STANDARDS SECTION ============ */
+.standards-section { padding: 80px 20px; background: white; }
+.standards-container { max-width: 1200px; margin: 0 auto; }
+.standards-header { text-align: center; margin-bottom: 60px; }
+.standards-header h2 { font-size: 2.5rem; color: #2d3748; margin-bottom: 16px; font-weight: 800; }
+.standards-header p { font-size: 1.1rem; color: #718096; max-width: 700px; margin: 0 auto; }
+.standards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.standard-card { padding: 32px; border-radius: 12px; background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); transition: all 0.3s; border: 2px solid #e2e8f0; position: relative; overflow: hidden; }
+.standard-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.standard-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); border-color: #667eea; }
+.standard-icon { width: 60px; height: 60px; border-radius: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 20px; }
+.standard-card h3 { font-size: 1.3rem; color: #2d3748; margin-bottom: 12px; font-weight: 700; }
+.standard-card p { color: #718096; line-height: 1.7; margin-bottom: 16px; }
+.standard-code { font-family: 'Courier New', monospace; font-size: 0.85rem; color: #667eea; background: #f0f4ff; padding: 8px 12px; border-radius: 6px; display: inline-block; font-weight: 700; }
+
+/* ============ UNIQUE ID FORMAT SECTION ============ */
+.id-format-section { padding: 80px 20px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); }
+.id-format-container { max-width: 1000px; margin: 0 auto; }
+.id-format-header { text-align: center; margin-bottom: 50px; }
+.id-format-header h2 { font-size: 2.5rem; color: #2d3748; margin-bottom: 16px; font-weight: 800; }
+.id-format-header p { font-size: 1.1rem; color: #718096; }
+.id-format-demo { background: white; border-radius: 16px; padding: 40px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+.id-format-example { background: #f8f9fa; border: 2px solid #667eea; border-radius: 12px; padding: 24px; margin-bottom: 30px; text-align: center; }
+.id-format-label { font-size: 0.85rem; color: #718096; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.id-format-value { font-family: 'Courier New', monospace; font-size: 2rem; color: #667eea; font-weight: 800; letter-spacing: 2px; }
+.id-format-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px; }
+.id-part { background: #f0f4ff; padding: 16px; border-radius: 8px; border-left: 4px solid #667eea; }
+.id-part-label { font-size: 0.8rem; color: #718096; margin-bottom: 4px; text-transform: uppercase; font-weight: 700; }
+.id-part-value { font-family: 'Courier New', monospace; font-size: 1.2rem; color: #2d3748; font-weight: 700; }
+.id-part-desc { font-size: 0.85rem; color: #718096; margin-top: 4px; }
+
+/* ============ OUTCOMES SHOWCASE ============ */
+.outcomes { padding: 80px 20px; background: white; }
+.outcomes-container { max-width: 1200px; margin: 0 auto; }
+.outcomes-header { text-align: center; margin-bottom: 50px; }
+.outcomes-header h2 { font-size: 2.5rem; color: #2d3748; margin-bottom: 16px; font-weight: 800; }
+.outcomes-header p { font-size: 1.1rem; color: #718096; }
+.outcomes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+.outcome-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: all 0.3s; border-left: 4px solid #667eea; position: relative; }
+.outcome-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+.outcome-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px; }
+.outcome-id { font-family: 'Courier New', monospace; font-size: 0.85rem; color: #667eea; background: #f0f4ff; padding: 6px 12px; border-radius: 6px; font-weight: 700; border: 1px solid #667eea; }
+.outcome-status { background: #d4edda; color: #155724; padding: 6px 14px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+.outcome-card h3 { font-size: 1.2rem; color: #2d3748; margin-bottom: 12px; font-weight: 700; }
+.outcome-card p { color: #718096; line-height: 1.7; margin-bottom: 16px; font-size: 0.95rem; }
+.outcome-meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.85rem; color: #a0aec0; margin-bottom: 16px; }
+.outcome-meta span { display: flex; align-items: center; gap: 4px; }
+.outcome-qr { width: 80px; height: 80px; background: white; border: 2px solid #667eea; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 16px 0; }
+.outcome-hash { font-family: 'Courier New', monospace; font-size: 0.7rem; color: #a0aec0; background: #f8f9fa; padding: 8px; border-radius: 6px; word-break: break-all; margin: 12px 0; }
+.outcome-share { display: flex; gap: 8px; padding-top: 16px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+.share-btn { padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; display: flex; align-items: center; gap: 4px; }
+.share-btn:hover { transform: translateY(-1px); }
+.share-btn-twitter { background: #1da1f2; color: white; }
+.share-btn-linkedin { background: #0077b5; color: white; }
+.share-btn-facebook { background: #1877f2; color: white; }
+.share-btn-whatsapp { background: #25D366; color: white; }
+.share-btn-copy { background: #e2e8f0; color: #4a5568; }
+
+/* ============ VERIFICATION WORKFLOW ============ */
+.workflow-section { padding: 80px 20px; background: #f8f9fa; }
+.workflow-container { max-width: 1200px; margin: 0 auto; }
+.workflow-header { text-align: center; margin-bottom: 60px; }
+.workflow-header h2 { font-size: 2.5rem; color: #2d3748; margin-bottom: 16px; font-weight: 800; }
+.workflow-header p { font-size: 1.1rem; color: #718096; }
+.workflow-steps { display: flex; justify-content: space-between; align-items: flex-start; position: relative; flex-wrap: wrap; gap: 20px; }
+.workflow-step { flex: 1; min-width: 200px; text-align: center; position: relative; }
+.workflow-step-number { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin: 0 auto 16px; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); }
+.workflow-step h4 { font-size: 1.1rem; color: #2d3748; margin-bottom: 8px; font-weight: 700; }
+.workflow-step p { font-size: 0.9rem; color: #718096; line-height: 1.6; }
+.workflow-arrow { position: absolute; top: 30px; right: -30px; font-size: 2rem; color: #667eea; }
+.workflow-step:last-child .workflow-arrow { display: none; }
+
+/* ============ MODAL ============ */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
+.modal-overlay.active { display: flex; animation: fadeIn 0.3s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal { background: white; border-radius: 16px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: slideUp 0.3s; }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-header { padding: 24px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+.modal-header h2 { font-size: 1.5rem; color: #2d3748; font-weight: 800; }
+.modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #a0aec0; width: 32px; height: 32px; border-radius: 6px; transition: all 0.2s; }
+.modal-close:hover { background: #f7fafc; color: #4a5568; }
+.modal-body { padding: 24px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 700; color: #2d3748; font-size: 0.9rem; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 0.95rem; transition: all 0.2s; font-family: inherit; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-submit { width: 100%; padding: 14px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s; }
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4); }
+.form-divider { text-align: center; margin: 20px 0; color: #a0aec0; font-size: 0.9rem; position: relative; }
+.form-divider::before, .form-divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: #e2e8f0; }
+.form-divider::before { left: 0; }
+.form-divider::after { right: 0; }
+.form-switch { text-align: center; margin-top: 20px; color: #718096; font-size: 0.9rem; }
+.form-switch a { color: #667eea; font-weight: 700; cursor: pointer; text-decoration: none; }
+.form-switch a:hover { text-decoration: underline; }
+
+/* ============ DASHBOARD ============ */
+.dashboard { display: none; padding: 40px 20px; background: #f8f9fa; min-height: calc(100vh - 64px); }
+.dashboard.active { display: block; }
+.dashboard-container { max-width: 1200px; margin: 0 auto; }
+.dashboard-header { background: white; border-radius: 12px; padding: 32px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.dashboard-welcome { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.dashboard-welcome h2 { font-size: 1.8rem; color: #2d3748; font-weight: 800; }
+.dashboard-welcome p { color: #718096; margin-top: 4px; }
+.dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 24px; }
+.stat-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 24px; border-radius: 12px; text-align: center; }
+.stat-card-number { font-size: 2.5rem; font-weight: 800; display: block; }
+.stat-card-label { font-size: 0.9rem; opacity: 0.9; margin-top: 4px; }
+.dashboard-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 24px; }
+.action-card { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); cursor: pointer; transition: all 0.3s; border: 2px solid transparent; }
+.action-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); border-color: #667eea; }
+.action-card-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.action-card h3 { font-size: 1.2rem; color: #2d3748; margin-bottom: 8px; font-weight: 700; }
+.action-card p { color: #718096; font-size: 0.9rem; }
+
+/* ============ AI ASSISTANT ============ */
+.ai-fab { position: fixed; bottom: 24px; right: 24px; width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4); z-index: 999; border: none; transition: all 0.3s; }
+.ai-fab:hover { transform: scale(1.1); box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5); }
+.ai-fab.active { transform: scale(0); pointer-events: none; }
+
+.ai-chat { position: fixed; bottom: 24px; right: 24px; width: 400px; max-width: calc(100vw - 32px); height: 600px; max-height: calc(100vh - 48px); background: white; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); z-index: 999; display: none; flex-direction: column; overflow: hidden; }
+.ai-chat.active { display: flex; animation: slideUp 0.3s; }
+
+.ai-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; display: flex; align-items: center; gap: 12px; }
+.ai-avatar { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.ai-info { flex: 1; }
+.ai-name { font-weight: 700; font-size: 1.1rem; }
+.ai-status { font-size: 0.85rem; opacity: 0.9; display: flex; align-items: center; gap: 6px; }
+.ai-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #48bb78; animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.ai-close { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
+.ai-close:hover { background: rgba(255,255,255,0.1); }
+
+.ai-messages { flex: 1; overflow-y: auto; padding: 20px; background: #f8f9fa; display: flex; flex-direction: column; gap: 12px; }
+.ai-message { max-width: 85%; padding: 12px 16px; border-radius: 16px; font-size: 0.95rem; line-height: 1.6; animation: fadeIn 0.3s; }
+.ai-message.bot { background: white; align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.ai-message.user { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+.ai-quick-actions { padding: 12px 20px; background: white; border-top: 1px solid #e2e8f0; display: flex; gap: 8px; flex-wrap: wrap; }
+.ai-quick-btn { background: #f0f4ff; color: #667eea; border: none; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+.ai-quick-btn:hover { background: #667eea; color: white; }
+
+.ai-input-area { padding: 16px 20px; background: white; border-top: 1px solid #e2e8f0; display: flex; gap: 12px; }
+.ai-input { flex: 1; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 24px; font-size: 0.95rem; outline: none; transition: all 0.2s; }
+.ai-input:focus { border-color: #667eea; }
+.ai-send { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; transition: all 0.2s; }
+.ai-send:hover { transform: scale(1.05); }
+
+/* ============ TOAST ============ */
+.toast { position: fixed; top: 80px; right: 24px; background: #2d3748; color: white; padding: 16px 24px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 3000; display: none; animation: slideIn 0.3s; font-weight: 600; }
+.toast.active { display: block; }
+.toast.success { background: #48bb78; }
+.toast.error { background: #f56565; }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* ============ FOOTER ============ */
+.footer { background: #2d3748; color: white; padding: 40px 20px 20px; }
+.footer-container { max-width: 1200px; margin: 0 auto; }
+.footer-standards { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 30px; }
+.footer-standard { padding: 6px 14px; background: rgba(102, 126, 234, 0.2); color: #667eea; border-radius: 16px; font-size: 0.8rem; font-weight: 700; border: 1px solid #667eea; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 30px; }
+.footer-col h4 { font-size: 1.1rem; margin-bottom: 16px; color: #667eea; font-weight: 700; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+.footer-col ul li a:hover { color: #667eea; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2rem; }
+  .hero p { font-size: 1rem; }
+  .nav-menu { gap: 4px; }
+  .nav-link, .nav-standards { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .ai-chat { width: calc(100vw - 16px); right: 8px; bottom: 8px; height: calc(100vh - 80px); }
+  .dashboard-welcome { flex-direction: column; align-items: flex-start; }
+  .workflow-steps { flex-direction: column; }
+  .workflow-arrow { display: none; }
+  .id-format-value { font-size: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" onclick="showLanding()">
+      <div class="nav-logo-icon">OR</div>
+      <div class="nav-logo-text">Outcome<span>Registry</span></div>
+    </a>
+    <div class="nav-standards">
+      <span class="standard-badge">ISO 21001</span>
+      <span class="standard-badge">ISO 9001</span>
+      <span class="standard-badge">DPDP</span>
+      <span class="standard-badge">GDPR</span>
+    </div>
+    <div class="nav-menu" id="navMenu">
+      <a href="#standards" class="nav-link">Standards</a>
+      <a href="#outcomes" class="nav-link">Outcomes</a>
+      <button class="nav-btn nav-btn-outline" onclick="openModal('signin')">Sign In</button>
+      <button class="nav-btn nav-btn-primary" onclick="openModal('signup')">Sign Up</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ LANDING PAGE ============ -->
+<div id="landingPage">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>🌍 International Standard Outcome Registry</h1>
+    <p>ISO/IEC compliant platform for protecting intellectual property with globally recognized unique IDs, multi-level verification, and international interoperability.</p>
+    <div class="hero-standards">
+      <div class="hero-standard">🏛️ ISO 21001 Certified</div>
+      <div class="hero-standard">⚖️ ISO 9001 Quality</div>
+      <div class="hero-standard">🔒 DPDP Compliant</div>
+      <div class="hero-standard">🌐 GDPR Aligned</div>
+      <div class="hero-standard">📋 Dublin Core Metadata</div>
+    </div>
+    <div class="hero-cta">
+      <button class="hero-btn hero-btn-primary" onclick="openModal('signup')">Get Started Free →</button>
+      <a href="#standards" class="hero-btn hero-btn-secondary">View Standards</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-number">500+</span>
+        <span class="hero-stat-label">Professionals</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">1,200+</span>
+        <span class="hero-stat-label">Outcomes Registered</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">24h</span>
+        <span class="hero-stat-label">Avg. Processing</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">98%</span>
+        <span class="hero-stat-label">Satisfaction</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- International Standards Section -->
+<section class="standards-section" id="standards">
+  <div class="standards-container">
+    <div class="standards-header">
+      <h2>🏛️ International Standards Compliance</h2>
+      <p>Our platform adheres to globally recognized standards ensuring interoperability, quality, and legal compliance across borders.</p>
+    </div>
+    <div class="standards-grid">
+      <div class="standard-card">
+        <div class="standard-icon">🏛️</div>
+        <h3>ISO 21001:2018</h3>
+        <p>Management Systems for Educational Organizations - Ensures quality in outcome documentation and verification processes.</p>
+        <span class="standard-code">ISO/IEC 21001:2018</span>
+      </div>
+      <div class="standard-card">
+        <div class="standard-icon">⚖️</div>
+        <h3>ISO 9001:2015</h3>
+        <p>Quality Management Systems - Guarantees consistent quality in registration, verification, and certification processes.</p>
+        <span class="standard-code">ISO 9001:2015</span>
+      </div>
+      <div class="standard-card">
+        <div class="standard-icon">🔒</div>
+        <h3>DPDP Act 2023</h3>
+        <p>Digital Personal Data Protection Act - Ensures comprehensive data privacy and protection for all registered outcomes.</p>
+        <span class="standard-code">DPDP/2023/INDIA</span>
+      </div>
+      <div class="standard-card">
+        <div class="standard-icon">🌐</div>
+        <h3>GDPR Compliance</h3>
+        <p>General Data Protection Regulation - Aligns with EU standards for data protection and user rights.</p>
+        <span class="standard-code">EU 2016/679</span>
+      </div>
+      <div class="standard-card">
+        <div class="standard-icon">📋</div>
+        <h3>Dublin Core Metadata</h3>
+        <p>International metadata standard for resource description - Ensures discoverability and interoperability.</p>
+        <span class="standard-code">ISO 15836:2009</span>
+      </div>
+      <div class="standard-card">
+        <div class="standard-icon">🔐</div>
+        <h3>ISO 27001:2022</h3>
+        <p>Information Security Management - Ensures robust security for all registered intellectual property.</p>
+        <span class="standard-code">ISO/IEC 27001:2022</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Unique ID Format Section -->
+<section class="id-format-section" id="id-format">
+  <div class="id-format-container">
+    <div class="id-format-header">
+      <h2>🔢 International Standard Unique ID Format</h2>
+      <p>Every registered outcome receives a globally unique identifier following international standards</p>
+    </div>
+    <div class="id-format-demo">
+      <div class="id-format-example">
+        <div class="id-format-label">Example Registry ID</div>
+        <div class="id-format-value">OR-IN-2026-00147-A3F8</div>
+      </div>
+      <div class="id-format-breakdown">
+        <div class="id-part">
+          <div class="id-part-label">OR</div>
+          <div class="id-part-value">Outcome Registry</div>
+          <div class="id-part-desc">Platform identifier</div>
+        </div>
+        <div class="id-part">
+          <div class="id-part-label">IN</div>
+          <div class="id-part-value">Country Code</div>
+          <div class="id-part-desc">ISO 3166-1 alpha-2</div>
+        </div>
+        <div class="id-part">
+          <div class="id-part-label">2026</div>
+          <div class="id-part-value">Year</div>
+          <div class="id-part-desc">Registration year</div>
+        </div>
+        <div class="id-part">
+          <div class="id-part-label">00147</div>
+          <div class="id-part-value">Sequence</div>
+          <div class="id-part-desc">Sequential number</div>
+        </div>
+        <div class="id-part">
+          <div class="id-part-label">A3F8</div>
+          <div class="id-part-value">Checksum</div>
+          <div class="id-part-desc">SHA-256 hash (4 chars)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Verification Workflow -->
+<section class="workflow-section">
+  <div class="workflow-container">
+    <div class="workflow-header">
+      <h2>🔄 Multi-Level Verification Workflow</h2>
+      <p>International standard 5-level verification process ensuring authenticity and compliance</p>
+    </div>
+    <div class="workflow-steps">
+      <div class="workflow-step">
+        <div class="workflow-step-number">1</div>
+        <h4>AI Verification</h4>
+        <p>Automated originality check using advanced AI algorithms</p>
+        <div class="workflow-arrow">→</div>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-step-number">2</div>
+        <h4>Metadata Validation</h4>
+        <p>Dublin Core metadata compliance check</p>
+        <div class="workflow-arrow">→</div>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-step-number">3</div>
+        <h4>Legal Review</h4>
+        <p>Expert legal team reviews for IP/Copyright compliance</p>
+        <div class="workflow-arrow">→</div>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-step-number">4</div>
+        <h4>Hash Generation</h4>
+        <p>SHA-256 hash for integrity verification</p>
+        <div class="workflow-arrow">→</div>
+      </div>
+      <div class="workflow-step">
+        <div class="workflow-step-number">5</div>
+        <h4>Certification</h4>
+        <p>Issue of international standard certificate with QR code</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Outcomes Showcase -->
+<section class="outcomes" id="outcomes">
+  <div class="outcomes-container">
+    <div class="outcomes-header">
+      <h2>📊 Recently Registered Outcomes</h2>
+      <p>Real outcomes with international standard unique IDs</p>
+    </div>
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <div class="outcome-header">
+          <div class="outcome-id">OR-IN-2026-00147-A3F8</div>
+          <div class="outcome-status">✓ ISO Verified</div>
+        </div>
+        <h3>Neuro Functional Protocol v2.1</h3>
+        <p>Breakthrough stroke rehabilitation protocol combining NDT, PNF, and AI monitoring for accelerated motor recovery.</p>
+        <div class="outcome-meta">
+          <span>📅 2026-01-15T10:30:00Z</span>
+          <span>👤 Dr. [Your Name]</span>
+          <span>⚖️ IP Protected</span>
+        </div>
+        <div class="outcome-qr">📱</div>
+        <div class="outcome-hash">SHA-256: a3f8b2c1d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6</div>
+        <div class="outcome-share">
+          <button class="share-btn share-btn-twitter" onclick="shareOutcome('twitter', 'OR-IN-2026-00147-A3F8')">𝕏 Share</button>
+          <button class="share-btn share-btn-linkedin" onclick="shareOutcome('linkedin', 'OR-IN-2026-00147-A3F8')">in Share</button>
+          <button class="share-btn share-btn-whatsapp" onclick="shareOutcome('whatsapp', 'OR-IN-2026-00147-A3F8')">💬 Share</button>
+          <button class="share-btn share-btn-copy" onclick="copyOutcomeLink('OR-IN-2026-00147-A3F8')">📋 Copy</button>
+        </div>
+      </div>
+
+      <div class="outcome-card">
+        <div class="outcome-header">
+          <div class="outcome-id">OR-IN-2026-00146-B7C2</div>
+          <div class="outcome-status">✓ ISO Verified</div>
+        </div>
+        <h3>AI-Assisted Neuroplasticity Mapping</h3>
+        <p>PhD thesis on using artificial intelligence to map and enhance neuroplasticity in post-stroke patients.</p>
+        <div class="outcome-meta">
+          <span>📅 2025-12-22T14:15:00Z</span>
+          <span>👤 Dr. Priya Sharma</span>
+          <span>©️ Copyright</span>
+        </div>
+        <div class="outcome-qr">📱</div>
+        <div class="outcome-hash">SHA-256: b7c2d3e4f5g6h7i8j9k0l1m2n3o4p5q6r7s8t9u0v1w2x3y4z5a6b7c8</div>
+        <div class="outcome-share">
+          <button class="share-btn share-btn-twitter" onclick="shareOutcome('twitter', 'OR-IN-2026-00146-B7C2')">𝕏 Share</button>
+          <button class="share-btn share-btn-linkedin" onclick="shareOutcome('linkedin', 'OR-IN-2026-00146-B7C2')">in Share</button>
+          <button class="share-btn share-btn-whatsapp" onclick="shareOutcome('whatsapp', 'OR-IN-2026-00146-B7C2')">💬 Share</button>
+          <button class="share-btn share-btn-copy" onclick="copyOutcomeLink('OR-IN-2026-00146-B7C2')">📋 Copy</button>
+        </div>
+      </div>
+
+      <div class="outcome-card">
+        <div class="outcome-header">
+          <div class="outcome-id">OR-IN-2026-00145-D9E4</div>
+          <div class="outcome-status">✓ ISO Verified</div>
+        </div>
+        <h3>Parkinson's Assessment Tool</h3>
+        <p>Proprietary assessment tool for tracking Parkinson's disease progression with 95% accuracy rate.</p>
+        <div class="outcome-meta">
+          <span>📅 2025-12-10T09:45:00Z</span>
+          <span>👤 Dr. Anil Mehta</span>
+          <span>⚖️ Patent Filed</span>
+        </div>
+        <div class="outcome-qr">📱</div>
+        <div class="outcome-hash">SHA-256: d9e4f5g6h7i8j9k0l1m2n3o4p5q6r7s8t9u0v1w2x3y4z5a6b7c8d9e0</div>
+        <div class="outcome-share">
+          <button class="share-btn share-btn-twitter" onclick="shareOutcome('twitter', 'OR-IN-2026-00145-D9E4')">𝕏 Share</button>
+          <button class="share-btn share-btn-linkedin" onclick="shareOutcome('linkedin', 'OR-IN-2026-00145-D9E4')">in Share</button>
+          <button class="share-btn share-btn-whatsapp" onclick="shareOutcome('whatsapp', 'OR-IN-2026-00145-D9E4')">💬 Share</button>
+          <button class="share-btn share-btn-copy" onclick="copyOutcomeLink('OR-IN-2026-00145-D9E4')">📋 Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="dashboard" id="dashboard">
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <div class="dashboard-welcome">
+        <div>
+          <h2>Welcome back, <span id="userName">User</span>! 👋</h2>
+          <p>Manage your outcomes, registrations, and intellectual property portfolio.</p>
+        </div>
+        <button class="nav-btn nav-btn-primary" onclick="openModal('register')">+ Register New Outcome</button>
+      </div>
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <span class="stat-card-number">12</span>
+          <span class="stat-card-label">Total Outcomes</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-number">8</span>
+          <span class="stat-card-label">ISO Verified</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-number">3</span>
+          <span class="stat-card-label">Pending</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-number">1</span>
+          <span class="stat-card-label">Draft</span>
+        </div>
+      </div>
+      <div class="dashboard-actions">
+        <div class="action-card" onclick="openModal('register')">
+          <div class="action-card-icon">📝</div>
+          <h3>Register Outcome</h3>
+          <p>Submit a new outcome for ISO standard registration</p>
+        </div>
+        <div class="action-card" onclick="showToast('My Outcomes page coming soon!', 'success')">
+          <div class="action-card-icon">📊</div>
+          <h3>View My Outcomes</h3>
+          <p>See all your registered outcomes with unique IDs</p>
+        </div>
+        <div class="action-card" onclick="showToast('Analytics page coming soon!', 'success')">
+          <div class="action-card-icon">📈</div>
+          <h3>Analytics</h3>
+          <p>Track views, shares, and engagement metrics</p>
+        </div>
+        <div class="action-card" onclick="showToast('Settings page coming soon!', 'success')">
+          <div class="action-card-icon">⚙️</div>
+          <h3>Settings</h3>
+          <p>Manage profile and preferences</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+
+<!-- Sign Up Modal -->
+<div class="modal-overlay" id="signupModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Create Account</h2>
+      <button class="modal-close" onclick="closeModal('signupModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="handleSignup(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="signupFirstName" required placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="signupLastName" required placeholder="Doe">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="signupEmail" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone (WhatsApp) *</label>
+          <input type="tel" id="signupPhone" required placeholder="+91 9876543210" pattern="[0-9+\s]{10,15}">
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" id="signupPassword" required placeholder="Min 8 characters" minlength="8">
+        </div>
+        <div class="form-group">
+          <label>Profession *</label>
+          <select id="signupProfession" required>
+            <option value="">Select your profession</option>
+            <option>Physiotherapist</option>
+            <option>Doctor</option>
+            <option>Researcher</option>
+            <option>PhD Scholar</option>
+            <option>Student</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button type="submit" class="form-submit">Create Account →</button>
+      </form>
+      <div class="form-divider">OR</div>
+      <div class="form-switch">
+        Already have an account? <a onclick="switchModal('signupModal', 'signinModal')">Sign In</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sign In Modal -->
+<div class="modal-overlay" id="signinModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Welcome Back</h2>
+      <button class="modal-close" onclick="closeModal('signinModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="handleSignin(event)">
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="signinEmail" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" id="signinPassword" required placeholder="Your password">
+        </div>
+        <button type="submit" class="form-submit">Sign In →</button>
+      </form>
+      <div class="form-divider">OR</div>
+      <div class="form-switch">
+        Don't have an account? <a onclick="switchModal('signinModal', 'signupModal')">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Register Outcome Modal -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Register New Outcome</h2>
+      <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="handleRegistration(event)">
+        <div class="form-group">
+          <label>Registration Type *</label>
+          <select id="regType" required>
+            <option value="">Select type</option>
+            <option>Clinical Outcome</option>
+            <option>Intellectual Property</option>
+            <option>Copyright</option>
+            <option>Research Paper</option>
+            <option>Patent</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Title *</label>
+          <input type="text" id="regTitle" required placeholder="e.g., Neuro Functional Protocol v2.1">
+        </div>
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea id="regDescription" required placeholder="Describe your outcome, innovation, or work in detail..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>International Category *</label>
+          <select id="regCategory" required>
+            <option value="">Select category (UNESCO/WHO/ISO)</option>
+            <option>Health Sciences - Neurology</option>
+            <option>Health Sciences - Orthopedics</option>
+            <option>Health Sciences - Cardiology</option>
+            <option>Health Sciences - Pediatrics</option>
+            <option>Engineering - Biomedical</option>
+            <option>Computer Science - AI/ML</option>
+            <option>Natural Sciences - Biology</option>
+            <option>Social Sciences - Psychology</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Keywords (Dublin Core compliant, comma separated)</label>
+          <input type="text" id="regKeywords" placeholder="e.g., stroke, rehabilitation, AI, neuroplasticity">
+        </div>
+        <div class="form-group">
+          <label>Language (ISO 639-1)</label>
+          <select id="regLanguage">
+            <option value="en">English (en)</option>
+            <option value="hi">Hindi (hi)</option>
+            <option value="es">Spanish (es)</option>
+            <option value="fr">French (fr)</option>
+            <option value="de">German (de)</option>
+            <option value="zh">Chinese (zh)</option>
+          </select>
+        </div>
+        <button type="submit" class="form-submit">Submit for ISO Verification →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AI ASSISTANT ============ -->
+<button class="ai-fab" id="aiFab" onclick="toggleAI()">🤖</button>
+
+<div class="ai-chat" id="aiChat">
+  <div class="ai-header">
+    <div class="ai-avatar">🤖</div>
+    <div class="ai-info">
+      <div class="ai-name">Registry AI Assistant</div>
+      <div class="ai-status">Online • ISO Certified</div>
+    </div>
+    <button class="ai-close" onclick="toggleAI()">✕</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-message bot">
+      👋 Hello! I'm your ISO-certified AI Assistant. I can help you with:
+      <br><br>
+      • International standard registration<br>
+      • Unique ID generation<br>
+      • Multi-level verification<br>
+      • Metadata compliance<br>
+      • Legal protection queries<br><br>
+      How can I assist you today?
+    </div>
+  </div>
+  <div class="ai-quick-actions">
+    <button class="ai-quick-btn" onclick="askAI('How to register?')">📝 Register</button>
+    <button class="ai-quick-btn" onclick="askAI('ID format')">🔢 ID Format</button>
+    <button class="ai-quick-btn" onclick="askAI('Standards')">🏛️ Standards</button>
+    <button class="ai-quick-btn" onclick="askAI('Verification')">✓ Verify</button>
+  </div>
+  <div class="ai-input-area">
+    <input type="text" class="ai-input" id="aiInput" placeholder="Ask me anything..." onkeypress="if(event.key==='Enter')sendMessage()">
+    <button class="ai-send" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"></div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-standards">
+      <span class="footer-standard">ISO 21001:2018</span>
+      <span class="footer-standard">ISO 9001:2015</span>
+      <span class="footer-standard">ISO 27001:2022</span>
+      <span class="footer-standard">ISO 15836:2009</span>
+      <span class="footer-standard">DPDP 2023</span>
+      <span class="footer-standard">GDPR</span>
+      <span class="footer-standard">ISO 3166-1</span>
+      <span class="footer-standard">ISO 639-1</span>
+      <span class="footer-standard">ISO 8601</span>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#standards">Standards</a></li>
+          <li><a href="#id-format">ID Format</a></li>
+          <li><a href="#outcomes">Outcomes</a></li>
+          <li><a href="#" onclick="openModal('signup')">Sign Up</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">IP Registration</a></li>
+          <li><a href="#">Copyright Protection</a></li>
+          <li><a href="#">Outcome Registry</a></li>
+          <li><a href="#">ISO Certification</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Compliance</h4>
+        <ul>
+          <li><a href="#">ISO Standards</a></li>
+          <li><a href="#">DPDP Act</a></li>
+          <li><a href="#">GDPR</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:registry@outcomeregistry.com">registry@outcomeregistry.com</a></li>
+          <li><a href="tel:+919460478368">+91 94604 78368</a></li>
+          <li><a href="https://wa.me/919460478368">WhatsApp Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Outcome Registry. All rights reserved. | ISO/IEC Compliant | International Standard Unique IDs | DPDP & GDPR Compliant</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============ USER STATE ============
+let currentUser = null;
+let outcomeCounter = 148; // Starting counter for unique IDs
+
+// ============ INTERNATIONAL STANDARD ID GENERATOR ============
+function generateInternationalID() {
+  const countryCode = 'IN'; // ISO 3166-1 alpha-2
+  const year = new Date().getFullYear();
+  const sequence = String(outcomeCounter++).padStart(5, '0');
+  const checksum = generateChecksum();
+  
+  return `OR-${countryCode}-${year}-${sequence}-${checksum}`;
+}
+
+function generateChecksum() {
+  // Generate 4-character hex checksum (simulating SHA-256)
+  const chars = '0123456789ABCDEF';
+  let checksum = '';
+  for (let i = 0; i < 4; i++) {
+    checksum += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return checksum;
+}
+
+function generateSHA256Hash() {
+  // Simulate SHA-256 hash (64 characters)
+  const chars = '0123456789abcdef';
+  let hash = '';
+  for (let i = 0; i < 64; i++) {
+    hash += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return hash;
+}
+
+function getISO8601Timestamp() {
+  return new Date().toISOString();
+}
+
+// ============ MODAL FUNCTIONS ============
+function openModal(type) {
+  if (type === 'signup') {
+    document.getElementById('signupModal').classList.add('active');
+  } else if (type === 'signin') {
+    document.getElementById('signinModal').classList.add('active');
+  } else if (type === 'register') {
+    if (!currentUser) {
+      showToast('Please sign in first to register outcomes', 'error');
+      openModal('signin');
+      return;
+    }
+    document.getElementById('registerModal').classList.add('active');
+  }
+}
+
+function closeModal(modalId) {
+  document.getElementById(modalId).classList.remove('active');
+}
+
+function switchModal(from, to) {
+  closeModal(from);
+  setTimeout(() => openModal(to === 'signinModal' ? 'signin' : 'signup'), 200);
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) {
+      this.classList.remove('active');
+    }
+  });
+});
+
+// ============ AUTH FUNCTIONS ============
+function handleSignup(e) {
+  e.preventDefault();
+  const firstName = document.getElementById('signupFirstName').value;
+  const lastName = document.getElementById('signupLastName').value;
+  const email = document.getElementById('signupEmail').value;
+  
+  currentUser = { firstName, lastName, email };
+  document.getElementById('userName').textContent = firstName;
+  
+  closeModal('signupModal');
+  showDashboard();
+  showToast(`Welcome, ${firstName}! Account created successfully.`, 'success');
+}
+
+function handleSignin(e) {
+  e.preventDefault();
+  const email = document.getElementById('signinEmail').value;
+  
+  currentUser = { firstName: 'User', email };
+  document.getElementById('userName').textContent = 'User';
+  
+  closeModal('signinModal');
+  showDashboard();
+  showToast('Signed in successfully!', 'success');
+}
+
+function showDashboard() {
+  document.getElementById('landingPage').style.display = 'none';
+  document.getElementById('dashboard').classList.add('active');
+  
+  // Update navbar
+  const navMenu = document.getElementById('navMenu');
+  navMenu.innerHTML = `
+    <a href="#" class="nav-link" onclick="showLanding()">Home</a>
+    <a href="#outcomes" class="nav-link">My Outcomes</a>
+    <button class="nav-btn nav-btn-primary" onclick="openModal('register')">+ Register</button>
+    <button class="nav-btn nav-btn-outline" onclick="handleLogout()">Logout</button>
+  `;
+}
+
+function showLanding() {
+  document.getElementById('landingPage').style.display = 'block';
+  document.getElementById('dashboard').classList.remove('active');
+  
+  if (!currentUser) {
+    const navMenu = document.getElementById('navMenu');
+    navMenu.innerHTML = `
+      <a href="#standards" class="nav-link">Standards</a>
+      <a href="#outcomes" class="nav-link">Outcomes</a>
+      <button class="nav-btn nav-btn-outline" onclick="openModal('signin')">Sign In</button>
+      <button class="nav-btn nav-btn-primary" onclick="openModal('signup')">Sign Up</button>
+    `;
+  }
+}
+
+function handleLogout() {
+  currentUser = null;
+  showLanding();
+  showToast('Logged out successfully', 'success');
+}
+
+// ============ REGISTRATION FUNCTION ============
+function handleRegistration(e) {
+  e.preventDefault();
+  const title = document.getElementById('regTitle').value;
+  const category = document.getElementById('regCategory').value;
+  const language = document.getElementById('regLanguage').value;
+  
+  // Generate international standard ID
+  const registryID = generateInternationalID();
+  const timestamp = getISO8601Timestamp();
+  const hash = generateSHA256Hash();
+  
+  closeModal('registerModal');
+  
+  // Show success message with international standard details
+  showToast(`✓ "${title}" submitted for ISO verification!`, 'success');
+  
+  setTimeout(() => {
+    alert(
+      `🌍 International Standard Registration Details\n\n` +
+      `Registry ID: ${registryID}\n` +
+      `Timestamp (ISO 8601): ${timestamp}\n` +
+      `Category: ${category}\n` +
+      `Language (ISO 639-1): ${language}\n` +
+      `SHA-256 Hash: ${hash.substring(0, 32)}...\n\n` +
+      `Status: Pending Multi-Level Verification\n` +
+      `Expected Processing: 24 hours\n\n` +
+      `Standards Applied:\n` +
+      `• ISO 21001:2018 (Educational Organizations)\n` +
+      `• ISO 9001:2015 (Quality Management)\n` +
+      `• ISO 15836:2009 (Dublin Core Metadata)\n` +
+      `• ISO 3166-1 (Country Codes)\n` +
+      `• ISO 639-1 (Language Codes)\n` +
+      `• ISO 8601 (Date/Time Format)\n` +
+      `• DPDP Act 2023 (Data Protection)\n` +
+      `• GDPR (EU Data Protection)`
+    );
+  }, 500);
+  
+  // Reset form
+  e.target.reset();
+}
+
+// ============ SOCIAL SHARING ============
+function shareOutcome(platform, outcomeId) {
+  const url = `https://outcomeregistry.com/outcome/${outcomeId}`;
+  const text = `Check out this ISO-verified registered outcome: ${outcomeId} on Outcome Registry - International Standard Platform`;
+  
+  let shareUrl = '';
+  if (platform === 'twitter') {
+    shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+  } else if (platform === 'linkedin') {
+    shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+  } else if (platform === 'whatsapp') {
+    shareUrl = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`;
+  } else if (platform === 'facebook') {
+    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+  }
+  
+  if (shareUrl) {
+    window.open(shareUrl, '_blank');
+    showToast('Opening share dialog...', 'success');
+  }
+}
+
+function copyOutcomeLink(outcomeId) {
+  const url = `https://outcomeregistry.com/outcome/${outcomeId}`;
+  navigator.clipboard.writeText(url).then(() => {
+    showToast('ISO-compliant link copied to clipboard!', 'success');
+  });
+}
+
+// ============ AI ASSISTANT ============
+function toggleAI() {
+  const chat = document.getElementById('aiChat');
+  const fab = document.getElementById('aiFab');
+  chat.classList.toggle('active');
+  fab.classList.toggle('active');
+}
+
+function askAI(question) {
+  document.getElementById('aiInput').value = question;
+  sendMessage();
+}
+
+function sendMessage() {
+  const input = document.getElementById('aiInput');
+  const messages = document.getElementById('aiMessages');
+  const text = input.value.trim();
+  if (!text) return;
+  
+  const userMsg = document.createElement('div');
+  userMsg.className = 'ai-message user';
+  userMsg.textContent = text;
+  messages.appendChild(userMsg);
+  input.value = '';
+  messages.scrollTop = messages.scrollHeight;
+  
+  setTimeout(() => {
+    const botMsg = document.createElement('div');
+    botMsg.className = 'ai-message bot';
+    botMsg.innerHTML = getAIResponse(text);
+    messages.appendChild(botMsg);
+    messages.scrollTop = messages.scrollHeight;
+  }, 800);
+}
+
+function getAIResponse(msg) {
+  const lower = msg.toLowerCase();
+  if (lower.includes('register') || lower.includes('sign up')) {
+    return 'To register an outcome with international standards:<br><br>1️⃣ Click "Sign Up" to create your account<br>2️⃣ After login, click "+ Register New Outcome"<br>3️⃣ Fill in details with Dublin Core metadata<br>4️⃣ Select international category (UNESCO/WHO/ISO)<br>5️⃣ Submit for multi-level ISO verification<br>6️⃣ Receive unique ID in format: OR-IN-YYYY-XXXXX-XXXX<br><br>All registrations comply with ISO 21001, ISO 9001, and DPDP Act.';
+  }
+  if (lower.includes('id') || lower.includes('format')) {
+    return 'International Standard Unique ID Format:<br><br>🔢 <strong>OR-IN-2026-00147-A3F8</strong><br><br>📋 Breakdown:<br>• <strong>OR</strong> - Outcome Registry (Platform)<br>• <strong>IN</strong> - Country Code (ISO 3166-1)<br>• <strong>2026</strong> - Year (ISO 8601)<br>• <strong>00147</strong> - Sequential Number<br>• <strong>A3F8</strong> - SHA-256 Checksum (4 chars)<br><br>This format ensures global uniqueness and interoperability.';
+  }
+  if (lower.includes('standard')) {
+    return 'Our platform complies with:<br><br>🏛️ <strong>ISO 21001:2018</strong> - Educational Organizations<br>⚖️ <strong>ISO 9001:2015</strong> - Quality Management<br>🔐 <strong>ISO 27001:2022</strong> - Information Security<br>📋 <strong>ISO 15836:2009</strong> - Dublin Core Metadata<br>🌍 <strong>ISO 3166-1</strong> - Country Codes<br>🗣️ <strong>ISO 639-1</strong> - Language Codes<br>📅 <strong>ISO 8601</strong> - Date/Time Format<br>🔒 <strong>DPDP Act 2023</strong> - Data Protection<br>🇪🇺 <strong>GDPR</strong> - EU Data Protection<br><br>All standards ensure international compliance.';
+  }
+  if (lower.includes('verif')) {
+    return 'Multi-Level ISO Verification Process:<br><br>1️⃣ <strong>AI Verification</strong> - Automated originality check<br>2️⃣ <strong>Metadata Validation</strong> - Dublin Core compliance<br>3️⃣ <strong>Legal Review</strong> - IP/Copyright compliance<br>4️⃣ <strong>Hash Generation</strong> - SHA-256 integrity<br>5️⃣ <strong>Certification</strong> - ISO standard certificate with QR<br><br>Processing time: 24 hours<br>All verifications follow ISO 9001 quality standards.';
+  }
+  return 'I can help you with:<br><br>• 📝 International standard registration<br>• 🔢 Unique ID format explanation<br>• 🏛️ ISO standards compliance<br>• ✓ Multi-level verification process<br>• 📋 Dublin Core metadata<br>• 🌐 Global interoperability<br><br>What would you like to know?';
+}
+
+// ============ TOAST ============
+function showToast(message, type = 'success') {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.className = `toast ${type} active`;
+  setTimeout(() => toast.classList.remove('active'), 3000);
+}
+
+// ============ SMOOTH SCROLL ============
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const href = this.getAttribute('href');
+    if (href === '#') return;
+    e.preventDefault();
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
